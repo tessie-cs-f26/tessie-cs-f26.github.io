@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessellations Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --ink:#1b1f3b; --muted:#666a85; --line:#e2ddcf; --field:#ffffff;
+  --stage:#1b1f3b; --stage-ink:#fdf8ea; --gold:#e9b414; --red:#d9483b; --rod:#3a6fd0;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11142a; --ink:#f1efe6; --muted:#a3a6c2; --line:#2a2f52; --field:#1a1e3b;
+    --stage:#0a0c1c; --stage-ink:#fdf8ea; --gold:#f2c230; --red:#ff6f61; --rod:#6f9ef0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11142a; --ink:#f1efe6; --muted:#a3a6c2; --line:#2a2f52; --field:#1a1e3b;
+  --stage:#0a0c1c; --stage-ink:#fdf8ea; --gold:#f2c230; --red:#ff6f61; --rod:#6f9ef0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{
+  margin:0; min-height:100%; background:var(--paper); color:var(--ink);
+  font-family:"Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.45;
+}
+.stage{background:var(--stage); color:var(--stage-ink); padding:2.6rem 1.25rem 2.8rem; text-align:center; position:relative; overflow:hidden}
+.stage::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(var(--gold) 1.2px, transparent 1.6px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom, #000, transparent 85%);
+  mask-image:linear-gradient(to bottom, #000, transparent 85%);
+}
+.stage > *{position:relative}
+.kicker{display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--stage); background:var(--gold); padding:.25rem .7rem; border-radius:999px}
+h1{
+  margin:.7rem 0 0; font-family:"Bricolage Grotesque", "Lexend", system-ui, sans-serif; font-weight:800;
+  font-size:clamp(2.6rem, 11vw, 4rem); line-height:1; letter-spacing:-.02em;
+}
+h1 span{color:var(--gold)}
+.tag{margin:.7rem auto 0; max-width:28rem; color:#c9c7d8}
+.app{max-width:40rem; margin:0 auto; padding:1.75rem 1.25rem 3rem}
+.games{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem}
+.game{
+  display:flex; gap:1.1rem; align-items:center; text-decoration:none; color:inherit;
+  background:var(--field); border:2px solid var(--line); border-radius:18px; padding:1.25rem 1.2rem;
+  box-shadow:0 3px 0 var(--line);
+}
+.game:hover{border-color:var(--gold); box-shadow:0 3px 0 var(--gold)}
+.game:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.icon{
+  flex:none; width:4.2rem; height:4.2rem; border-radius:14px; background:var(--stage); color:var(--gold);
+  display:flex; align-items:center; justify-content:center; font-size:1.9rem; font-weight:700;
+}
+.game h2{margin:0; font-size:1.45rem}
+.game p{margin:.25rem 0 0; color:var(--muted); font-size:.95rem}
+.arrow{margin-left:auto; color:var(--red); font-size:1.5rem; flex:none}
+.namebox{border:1.5px solid var(--line); border-radius:14px; padding:.8rem 1rem; margin:0 0 1.4rem; background:var(--field)}
+.namebox label{display:block; font-weight:700; margin-bottom:.4rem}
+.namerow{display:flex; gap:.5rem}
+.namerow input{flex:1; min-width:0; font:inherit; font-size:1rem; padding:.5rem .9rem; border:1.5px solid var(--line); border-radius:999px; background:transparent; color:inherit}
+.namerow button{font:inherit; font-weight:700; color:#fff; background:var(--rod); border:0; border-radius:999px; padding:.5rem 1.2rem; cursor:pointer}
+.namenote{font-size:.85rem; color:var(--muted); margin:.4rem 0 0}
+footer{margin-top:2rem; padding-top:.9rem; border-top:1px solid var(--line); font-size:.88rem; color:var(--muted); text-align:center}
+@media (max-width:420px){ .icon{width:3.4rem; height:3.4rem; font-size:1.5rem} .game h2{font-size:1.25rem} }
+</style>
+</head>
+<body>
+<header class="stage">
+  <span class="kicker">Tessellations</span>
+  <h1>Class <span>Games</span></h1>
+  <p class="tag">Practice games for math, trivia and bridge, with class leaderboards.</p>
+</header>
+
+<main class="app">
+  <div class="namebox">
+    <label for="who">Your name for the class leaderboards</label>
+    <div class="namerow"><input id="who" type="text" maxlength="15" autocomplete="off" placeholder="First name + last initial"><button type="button" id="whoSave">Save</button></div>
+    <p class="namenote" id="whoNote">Saved on this device, so every game fills it in for you.</p>
+  </div>
+
+  <ul class="games">
+    <li><a class="game" href="math/">
+      <span class="icon" aria-hidden="true">÷</span>
+      <span><h2>Math</h2><p>Speed drills, fractions, integers, exponents and unit reviews.</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="game" href="trivia/">
+      <span class="icon" aria-hidden="true">?</span>
+      <span><h2>Trivia</h2><p>Quiz bowl practice: literature, history, science, geography, the arts and more.</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="game" href="bridge/">
+      <span class="icon" aria-hidden="true">♠</span>
+      <span><h2>Bridge</h2><p>Opening bids, responses, conventions, opening leads and suit combinations.</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ul>
+
+  <footer><p>Tessellations School</p></footer>
+</main>
+
+<script>
+(function(){
+  // the same saved name every game uses for the class leaderboards
+  var KEY = "trivia:name", input = document.getElementById("who"), note = document.getElementById("whoNote");
+  try { input.value = localStorage.getItem(KEY) || ""; } catch(e){}
+  function save(){
+    var n = input.value.trim().slice(0, 15);
+    try { if (n) localStorage.setItem(KEY, n); else localStorage.removeItem(KEY); } catch(e){}
+    note.textContent = n ? "Saved. Your scores will post as " + n + "." : "Name cleared. Games will ask for a name when you post.";
+  }
+  document.getElementById("whoSave").addEventListener("click", save);
+  input.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); save(); } });
+})();
+</script>
+</body>
+</html>
